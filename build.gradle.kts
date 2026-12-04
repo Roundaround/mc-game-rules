@@ -10,6 +10,7 @@ allay {
   homepage.set("https://modrinth.com/mod/game-rules")
   repository.set("https://github.com/Roundaround/mc-game-rules")
   issues.set("https://github.com/Roundaround/mc-game-rules/issues")
+  logoFile.set("assets/gamerulesmod/banner.png")
 
   modrinth {
     projectId.set("game-rules")
