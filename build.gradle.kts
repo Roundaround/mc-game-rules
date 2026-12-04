@@ -23,5 +23,6 @@ allay {
   release {
     versionType.set("release")
     sourcesJar.set(true)
+    changelogDir.set(file("changelogs"))
   }
 }
