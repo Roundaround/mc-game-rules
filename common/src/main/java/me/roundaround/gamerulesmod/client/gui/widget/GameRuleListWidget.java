@@ -515,13 +515,13 @@ public class GameRuleListWidget extends ParentElementEntryListWidget<GameRuleLis
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
       if (Util.getMillis() - this.createTime < 100) {
         // Prevent flashing by holding off on rendering anything until after 100ms
         return;
       }
 
-      super.extractRenderState(context, mouseX, mouseY, delta);
+      super.extractRenderState(context);
       this.spinner.setText(this.getSpinnerText());
     }
 
@@ -658,7 +658,7 @@ public class GameRuleListWidget extends ParentElementEntryListWidget<GameRuleLis
     }
 
     @Override
-    protected void renderBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    protected void renderBackground(GuiGraphicsExtractor context) {
       renderRowShade(
           context,
           this.getContentLeft(),
