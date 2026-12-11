@@ -1,6 +1,7 @@
 package me.roundaround.gamerulesmod.common.gamerule;
 
 import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.DataResult;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,6 +35,15 @@ public final class RuleHelper {
 
   public static boolean isSupported(GameRule<?> rule) {
     return isBoolean(rule) || isInt(rule);
+  }
+
+  @SuppressWarnings("unchecked")
+  public static DataResult<Integer> parseInt(GameRule<?> rule, String value) {
+    return ((GameRule<Integer>) rule).deserialize(value);
+  }
+
+  public static boolean isValid(GameRule<?> rule, Either<Boolean, Integer> value) {
+    return value.map((b) -> isBoolean(rule), (i) -> isInt(rule) && parseInt(rule, Integer.toString(i)).isSuccess());
   }
 
   public static long size(GameRules gameRules) {
