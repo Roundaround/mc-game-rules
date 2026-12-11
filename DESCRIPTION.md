@@ -1,6 +1,6 @@
 ![Game Rules](https://imgur.com/yaCr6O5.png)
 
-Modify game rules in your existing worlds, all without enabling cheats/commands! Open the game rule edit screen through Mod Menu or with the special keybinding created for the mod (by default not bound to any key).
+Modify game rules in your existing worlds, all without enabling cheats/commands! Open the game rule edit screen through Mod Menu (Fabric) or with the special keybinding created for the mod (by default not bound to any key).
 
 ![Edit Game Rules screen](https://cdn.modrinth.com/data/cached_images/955659465c109c318cd5d31615ec317d05d02b26_0.webp)
 
@@ -8,7 +8,7 @@ Every game rule in your world is available to edit. For multiplayer servers, edi
 
 An extra restriction exists for hardcore worlds - game rules in hardcore worlds can only be changed once! This was added as a balancing mechanism to allow long-running hardcore worlds to change settings like vine spreading (which may not have been an option years ago at world creation) without feeling too cheaty. The mod will show you the changed date and the exact time and date you changed each of the rules in your world, so that other folks might be able to hold you accountable!
 
-The rules and behavior are still under evaluation (especially in relation to multiplayer servers), so if you have any thoughts or questions, feel free to open an issue on the mod's GitHub repo ([https://github.com/Roundaround/mc-fabric-game-rules/issues](https://github.com/Roundaround/mc-fabric-game-rules/issues)).
+The rules and behavior are still under evaluation (especially in relation to multiplayer servers), so if you have any thoughts or questions, feel free to open an issue on the mod's GitHub repo ([https://github.com/Roundaround/mc-game-rules/issues](https://github.com/Roundaround/mc-game-rules/issues)).
 
 <details>
 <summary><b>A note on older versions</b></summary>
