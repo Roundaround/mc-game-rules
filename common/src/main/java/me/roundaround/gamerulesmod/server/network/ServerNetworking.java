@@ -70,9 +70,9 @@ public final class ServerNetworking {
 
     payload.values().forEach((id, either) -> {
       Either<Boolean, Integer> previousValue = RuleHelper.getValue(gameRules, id);
-      if (previousValue == null || previousValue.left().isPresent() != either.left().isPresent()) {
-        // Unknown rule id or a value of the wrong type (a malformed packet); skip so the history
-        // never records a change that didn't happen.
+      if (previousValue == null || !RuleHelper.isValid(RuleHelper.getRule(id), either)) {
+        // Unknown rule id, or a value of the wrong type or outside the rule's bounds (a malformed
+        // packet); skip so the history never records a change that didn't happen.
         return;
       }
       if (!mutableRules.contains(id)) {
