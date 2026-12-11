@@ -240,6 +240,7 @@ public class GameRuleListWidget extends ParentElementEntryListWidget<GameRuleLis
   }
 
   public static class RuleContext {
+    private final GameRule<?> rule;
     private final String id;
     private final Component name;
     private final List<Component> tooltip;
@@ -253,6 +254,7 @@ public class GameRuleListWidget extends ParentElementEntryListWidget<GameRuleLis
     private boolean valid = true;
 
     private RuleContext(
+        GameRule<?> rule,
         String id,
         Component name,
         List<Component> tooltip,
@@ -262,6 +264,7 @@ public class GameRuleListWidget extends ParentElementEntryListWidget<GameRuleLis
         RuleState state,
         Runnable onChange
     ) {
+      this.rule = rule;
       this.id = id;
       this.name = name;
       this.tooltip = tooltip;
@@ -285,6 +288,7 @@ public class GameRuleListWidget extends ParentElementEntryListWidget<GameRuleLis
       Either<Boolean, Integer> value = RuleHelper.getValue(gameRules, rule);
 
       return new RuleContext(
+          rule,
           id,
           getDisplayName(rule),
           getTooltip(rule, value, state, changed),
@@ -294,6 +298,10 @@ public class GameRuleListWidget extends ParentElementEntryListWidget<GameRuleLis
           state,
           onChange
       );
+    }
+
+    public GameRule<?> getRule() {
+      return this.rule;
     }
 
     public String getId() {
@@ -865,15 +873,16 @@ public class GameRuleListWidget extends ParentElementEntryListWidget<GameRuleLis
         int previousValue = IntRuleEntry.this.getIntValue();
         boolean previousValid = this.context.isValid();
 
-        try {
-          int parsed = Integer.parseInt(value);
-          this.context.setValue(parsed);
-          this.context.setValid(true);
-          widget.setTextColor(GuiUtil.LABEL_COLOR);
-        } catch (Exception e) {
-          this.context.setValid(false);
-          widget.setTextColor(GuiUtil.ERROR_COLOR);
-        }
+        RuleHelper.parseInt(this.context.getRule(), value).result().ifPresentOrElse(
+            (parsed) -> {
+              this.context.setValue(parsed);
+              this.context.setValid(true);
+              widget.setTextColor(GuiUtil.LABEL_COLOR);
+            }, () -> {
+              this.context.setValid(false);
+              widget.setTextColor(GuiUtil.ERROR_COLOR);
+            }
+        );
 
         if (previousValue != IntRuleEntry.this.getIntValue() || previousValid != this.context.isValid()) {
           this.context.markChanged();
